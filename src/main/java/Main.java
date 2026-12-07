@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.Collection;
 import java.util.Scanner;
 
 class Main {
@@ -29,12 +30,15 @@ class Main {
                         int age = scanner.nextInt();
                         scanner.nextLine();
 
-                        s.addStudent(new Student(name, lastName, age));
+                        System.out.print("Podaj datę urodzenia: ");
+                        String birthDate = scanner.nextLine();
+
+                        s.addStudent(new Student(name, lastName, age, birthDate));
                         System.out.println("Dodano studenta!");
                         break;
 
                     case 2:
-                        var students = s.getStudents();
+                        Collection<Student> students = s.getStudents();
                         for (Student current : students) {
                             System.out.println(current.ToString());
                         }
@@ -48,6 +52,7 @@ class Main {
                         System.out.println("Nieprawidłowa opcja");
                 }
             }
+            scanner.close();
         } catch (IOException e) {
             System.out.println("Błąd podczas operacji na pliku: " + e.getMessage());
         }
