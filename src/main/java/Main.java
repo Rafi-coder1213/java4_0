@@ -13,6 +13,7 @@ class Main {
                 System.out.println("\n1 - Dodaj studenta");
                 System.out.println("2 - Wyświetl studentów");
                 System.out.println("3 - Wyszukaj studenta");
+                System.out.println("4 - Usuń studenta");
                 System.out.println("0 - Zakończ");
                 System.out.print("Wybierz opcję: ");
 
@@ -44,15 +45,28 @@ class Main {
                             System.out.println(current.ToString());
                         }
                         break;
-                    
+
                     case 3:
                         System.out.print("Podaj imię studenta do wyszukania: ");
                         String searchName = scanner.nextLine();
                         Student found = s.findStudentByName(searchName);
                         if (found != null) {
-                            System.out.println("znaleziono: " + found.ToString());
+                            System.out.println("Znaleziono: " + found.ToString());
                         } else {
-                            System.out.println("Nie znaleziona studenta.");
+                            System.out.println("Nie znaleziono studenta.");
+                        }
+                        break;
+
+                    case 4:
+                        System.out.print("Podaj imię studenta do usunięcia: ");
+                        String delName = scanner.nextLine();
+                        System.out.print("Podaj nazwisko studenta do usunięcia: ");
+                        String delLastName = scanner.nextLine();
+
+                        if (s.removeStudent(delName, delLastName)) {
+                            System.out.println("Usunięto studenta.");
+                        } else {
+                            System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
                         }
                         break;
 

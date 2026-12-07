@@ -40,4 +40,23 @@ public class Service {
     }
     return null;
   }
+
+  public boolean removeStudent(String name, String lastName) throws IOException {
+    Collection<Student> students = this.getStudents();
+    boolean removed = students.removeIf(s -> s.GetName().equals(name) && s.GetLastName().equals(lastName));
+    if (removed) {
+      saveStudents(students);
+    }
+    return removed;
+  }
+
+  private void saveStudents(Collection<Student> students) throws IOException {
+    FileWriter f = new FileWriter("db.txt", false);
+    BufferedWriter b = new BufferedWriter(f);
+    for (Student s : students) {
+      b.write(s.ToString());
+      b.newLine();
+    }
+    b.close();
+  }
 }
