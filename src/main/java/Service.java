@@ -8,12 +8,20 @@ import java.io.IOException;
 
 public class Service {
 
-  public void addStudent(Student student) throws IOException {
+  public boolean addStudent(Student student) throws IOException {
+    Collection<Student> students = this.getStudents();
+    for (Student current : students) {
+      if (current.GetAlbumNumber() == student.GetAlbumNumber()) {
+        return false;
+      }
+    }
+
     FileWriter f = new FileWriter("db.txt", true);
     BufferedWriter b = new BufferedWriter(f);
     b.append(student.ToString());
     b.newLine();
     b.close();
+    return true;
   }
 
   public Collection<Student> getStudents() throws IOException {
@@ -31,29 +39,29 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) throws IOException {
+  public Student findStudentByAlbumNumber(int albumNumber) throws IOException {
     Collection<Student> students = this.getStudents();
     for (Student current : students) {
-      if (current.GetName().equals(name)) {
+      if (current.GetAlbumNumber() == albumNumber) {
         return current;
       }
     }
     return null;
   }
 
-  public boolean removeStudent(String name, String lastName) throws IOException {
+  public boolean removeStudent(int albumNumber) throws IOException {
     Collection<Student> students = this.getStudents();
-    boolean removed = students.removeIf(s -> s.GetName().equals(name) && s.GetLastName().equals(lastName));
+    boolean removed = students.removeIf(s -> s.GetAlbumNumber() == albumNumber);
     if (removed) {
       saveStudents(students);
     }
     return removed;
   }
 
-  public boolean updateStudentAge(String name, String lastName, int age) throws IOException {
+  public boolean updateStudentAge(int albumNumber, int age) throws IOException {
     Collection<Student> students = this.getStudents();
     for (Student student : students) {
-      if (student.GetName().equals(name) && student.GetLastName().equals(lastName)) {
+      if (student.GetAlbumNumber() == albumNumber) {
         student.SetAge(age);
         saveStudents(students);
         return true;

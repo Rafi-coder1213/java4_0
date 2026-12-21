@@ -23,6 +23,10 @@ class Main {
 
                 switch (choice) {
                     case 1:
+                        System.out.print("Podaj numer albumu: ");
+                        int albumNumber = scanner.nextInt();
+                        scanner.nextLine();
+
                         System.out.print("Podaj imię: ");
                         String name = scanner.nextLine();
 
@@ -36,8 +40,11 @@ class Main {
                         System.out.print("Podaj datę urodzenia: ");
                         String birthDate = scanner.nextLine();
 
-                        s.addStudent(new Student(name, lastName, age, birthDate));
-                        System.out.println("Dodano studenta!");
+                        if (s.addStudent(new Student(albumNumber, name, lastName, age, birthDate))) {
+                            System.out.println("Dodano studenta!");
+                        } else {
+                            System.out.println("Student o podanym numerze albumu już istnieje.");
+                        }
                         break;
 
                     case 2:
@@ -48,9 +55,10 @@ class Main {
                         break;
 
                     case 3:
-                        System.out.print("Podaj imię studenta do wyszukania: ");
-                        String searchName = scanner.nextLine();
-                        Student found = s.findStudentByName(searchName);
+                        System.out.print("Podaj numer albumu studenta do wyszukania: ");
+                        int searchAlbumNumber = scanner.nextInt();
+                        scanner.nextLine();
+                        Student found = s.findStudentByAlbumNumber(searchAlbumNumber);
                         if (found != null) {
                             System.out.println("Znaleziono: " + found.ToString());
                         } else {
@@ -59,31 +67,29 @@ class Main {
                         break;
 
                     case 4:
-                        System.out.print("Podaj imię studenta do usunięcia: ");
-                        String delName = scanner.nextLine();
-                        System.out.print("Podaj nazwisko studenta do usunięcia: ");
-                        String delLastName = scanner.nextLine();
+                        System.out.print("Podaj numer albumu studenta do usunięcia: ");
+                        int delAlbumNumber = scanner.nextInt();
+                        scanner.nextLine();
 
-                        if (s.removeStudent(delName, delLastName)) {
+                        if (s.removeStudent(delAlbumNumber)) {
                             System.out.println("Usunięto studenta.");
                         } else {
-                            System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
+                            System.out.println("Nie znaleziono studenta o podanym numerze albumu.");
                         }
                         break;
 
                     case 5:
-                        System.out.print("Podaj imię studenta do aktualizacji: ");
-                        String updateName = scanner.nextLine();
-                        System.out.print("Podaj nazwisko studenta do aktualizacji: ");
-                        String updateLastName = scanner.nextLine();
+                        System.out.print("Podaj numer albumu studenta do aktualizacji: ");
+                        int updateAlbumNumber = scanner.nextInt();
+                        scanner.nextLine();
                         System.out.print("Podaj nowy wiek: ");
                         int newAge = scanner.nextInt();
                         scanner.nextLine();
 
-                        if (s.updateStudentAge(updateName, updateLastName, newAge)) {
+                        if (s.updateStudentAge(updateAlbumNumber, newAge)) {
                             System.out.println("Zaktualizowano wiek studenta.");
                         } else {
-                            System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
+                            System.out.println("Nie znaleziono studenta o podanym numerze albumu.");
                         }
                         break;
 
