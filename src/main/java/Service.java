@@ -50,6 +50,18 @@ public class Service {
     return removed;
   }
 
+  public boolean updateStudentAge(String name, String lastName, int age) throws IOException {
+    Collection<Student> students = this.getStudents();
+    for (Student student : students) {
+      if (student.GetName().equals(name) && student.GetLastName().equals(lastName)) {
+        student.SetAge(age);
+        saveStudents(students);
+        return true;
+      }
+    }
+    return false;
+  }
+
   private void saveStudents(Collection<Student> students) throws IOException {
     FileWriter f = new FileWriter("db.txt", false);
     BufferedWriter b = new BufferedWriter(f);
