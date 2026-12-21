@@ -59,6 +59,9 @@ public class Service {
   }
 
   public boolean updateStudentAge(int albumNumber, int age) throws IOException {
+    if (!Student.IsValidAge(age)) {
+      throw new IllegalArgumentException("Wiek musi być liczbą całkowitą z przedziału od 16 do 100.");
+    }
     Collection<Student> students = this.getStudents();
     for (Student student : students) {
       if (student.GetAlbumNumber() == albumNumber) {
